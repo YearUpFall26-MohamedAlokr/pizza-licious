@@ -1,0 +1,24 @@
+package com.pluralsight.models;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Order {
+    private List<Pricable> items;
+
+    public Order() {
+        items=new ArrayList<>();
+    }
+    public void addItem(Pricable item){
+        items.add(item);
+    }
+    public double getTotal() {
+        double total = 0;
+
+        for (Pricable item : items) {
+            total += item.calculatePrice();
+        }
+
+        return total;
+    }
+}
