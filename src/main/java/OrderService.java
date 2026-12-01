@@ -54,7 +54,7 @@ public class OrderService {
             receipt.append(item.getReceiptDescription());
             receipt.append("\n");
         }
-        receipt.append("\nTOTAL: $")
+        receipt.append("\nTotal ==> $")
                 .append(String.format("%.2f",
                         currentOrder.calculateTotal()));
 

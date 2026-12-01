@@ -18,6 +18,10 @@ public class Topping {
         return name;
     }
 
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
     public ToppingCategory getCategory() {
         return category;
     }
@@ -27,52 +31,46 @@ public class Topping {
     }
 
     public double calculatePrice(PizzaSize size) {
-
-        double firstPortionPrice=0;
-        double extraPortionPrice=0;
-        double total = 0;
-        if (category == ToppingCategory.MEAT) {
-            switch (size) {
-                case PERSONAL:
-                    firstPortionPrice = 1.0;
-                    extraPortionPrice = 0.5;
-                    break;
-
-                case MEDIUM:
-                    firstPortionPrice = 2.0;
-                    extraPortionPrice = 1.0;
-                    break;
-
-                case LARGE:
-                    firstPortionPrice = 3.0;
-                    extraPortionPrice = 1.5;
-                    break;
-            }
-        }else if(category == ToppingCategory.CHEESE){
-            switch (size) {
-                case PERSONAL:
-                    firstPortionPrice = .75;
-                    extraPortionPrice = .30;
-                    break;
-
-                case MEDIUM:
-                    firstPortionPrice = 1.5;
-                    extraPortionPrice = .60;
-                    break;
-
-                case LARGE:
-                    firstPortionPrice = 2.25;
-                    extraPortionPrice = .90;
-                    break;
-            }
-        }else{
+        if (quantity <= 0 || category == ToppingCategory.REGULAR) {
             return 0;
         }
 
-        if (quantity > 1) {
-            total += (quantity - 1) * extraPortionPrice;
+        double firstPortionPrice = 0;
+        double extraPortionPrice = 0;
+
+        if (category == ToppingCategory.MEAT) {
+            switch (size) {
+                case PERSONAL -> {
+                    firstPortionPrice = 1.00;
+                    extraPortionPrice = 0.50;
+                }
+                case MEDIUM -> {
+                    firstPortionPrice = 2.00;
+                    extraPortionPrice = 1.00;
+                }
+                case LARGE -> {
+                    firstPortionPrice = 3.00;
+                    extraPortionPrice = 1.50;
+                }
+            }
+        } else if (category == ToppingCategory.CHEESE) {
+            switch (size) {
+                case PERSONAL -> {
+                    firstPortionPrice = 0.75;
+                    extraPortionPrice = 0.30;
+                }
+                case MEDIUM -> {
+                    firstPortionPrice = 1.50;
+                    extraPortionPrice = 0.60;
+                }
+                case LARGE -> {
+                    firstPortionPrice = 2.25;
+                    extraPortionPrice = 0.90;
+                }
+            }
         }
-        return total;
+
+        return firstPortionPrice + (quantity - 1) * extraPortionPrice;
     }
 
 }

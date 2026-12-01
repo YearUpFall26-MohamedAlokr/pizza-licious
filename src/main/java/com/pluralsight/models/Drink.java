@@ -22,6 +22,7 @@ public class Drink implements Pricable {
     public String getReceiptDescription() {
         return String.format("""
             Drink
+            -----------------
             Name: %s
             Size: %s
             Price ==> $%.2f

@@ -1,0 +1,33 @@
+
+===== Pizza Licious RECEIPT =====
+Pizza
+-----------------
+Size: PERSONAL       $8.50
+- Crust: THIN
+- Stuffed Crust: Yes
+- Sauce: Marinara
+Toppings:
+- Mozzarella x1      $0.75
+- Sausage x2         $1.50
+- Olives x7          $0.00
+Price ==> $10.75
+
+Drink
+-----------------
+Name: Sprite
+Size: SMALL
+Price ==> $2.00
+
+Drink
+-----------------
+Name: Coke
+Size: SMALL
+Price ==> $2.00
+
+Garlic Knots
+-----------------
+Quantity: 5
+Price ==> $7.50
+
+
+Total ==> $22.25

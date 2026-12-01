@@ -1,0 +1,29 @@
+
+===== Pizza Licious RECEIPT =====
+Pizza
+-----------------
+Size: LARGE
+Crust: THICK
+Stuffed Crust: Yes
+
+Toppings:
+Chicken x12          $19.50
+Tomatoes x2          $0.00
+Basil x1             $0.00
+
+Sauces:
+- PESTO
+
+Price: $36.00
+
+Drink
+Name: Coke
+Size: SMALL
+Price ==> $2.00
+
+Garlic Knots
+Quantity: 2
+Price ==> $3.00
+
+
+TOTAL: $41.00

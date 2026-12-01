@@ -11,6 +11,7 @@ public class GarlicKnots implements Pricable{
     public String getReceiptDescription() {
         return String.format("""
             Garlic Knots
+            -----------------
             Quantity: %d
             Price ==> $%.2f
             """,

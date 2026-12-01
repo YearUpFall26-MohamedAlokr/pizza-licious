@@ -9,24 +9,27 @@ public class Pizza implements Pricable{
 
     private PizzaSize size;
     private CrustType crustType;
+    private SauceType sauce;
     private boolean stuffedCrust;
     private List<Topping> toppings;
-    private List<SauceType> sauces;
 
-    public Pizza(PizzaSize size, CrustType crustType) {
+
+    public Pizza(PizzaSize size, CrustType crustType, SauceType sauce) {
         this.size = size;
         this.crustType = crustType;
+        this.sauce = sauce;
         this.stuffedCrust = false;
         this.toppings = new ArrayList<>();
-        this.sauces = new ArrayList<>();
     }
 
     public void addTopping(Topping topping){
+        for (Topping existing : toppings) {
+            if (existing.getName().equalsIgnoreCase(topping.getName())) {
+                existing.setQuantity(existing.getQuantity() + topping.getQuantity());
+                return;
+            }
+        }
         toppings.add(topping);
-    }
-
-    public void addSauce(SauceType sauce){
-        sauces.add(sauce);
     }
 
     public void setStuffedCrust(boolean stuffedCrust){
@@ -38,12 +41,17 @@ public class Pizza implements Pricable{
 
         receipt.append("Pizza\n");
         receipt.append("-----------------\n");
-        receipt.append("Size: ").append(size).append("\n");
-        receipt.append("Crust: ").append(crustType).append("\n");
-        receipt.append("Stuffed Crust: ")
-                .append(stuffedCrust ? "Yes" : "No")
-                .append("\n\n");
-
+        receipt.append("Size: ").append(size).append("       $")
+                .append(String.format("%.2f",calculateBasePrice())).append("\n");
+        receipt.append("- Crust: ").append(crustType).append("\n");
+        receipt.append("- Stuffed Crust: ")
+                .append(stuffedCrust ? "Yes" : "No");
+        receipt.append("\n- Sauce: ");
+        if (sauce==null) {
+            receipt.append("None\n");
+        } else {
+                receipt.append(sauce.getDisplayName()).append("\n");
+        }
         receipt.append("Toppings:\n");
         if (toppings.isEmpty()) {
             receipt.append("None\n");
@@ -52,24 +60,13 @@ public class Pizza implements Pricable{
 
                 receipt.append(String.format(
                         "%-20s $%.2f%n",
-                        topping.getName() + " x" + topping.getQuantity(),
+                        "- "+topping.getName() + " x" + topping.getQuantity(),
                         topping.calculatePrice(size)
                 ));
             }
         }
 
-        receipt.append("\nSauces:\n");
-        if (sauces.isEmpty()) {
-            receipt.append("None\n");
-        } else {
-            for (SauceType sauce : sauces) {
-                receipt.append("- ")
-                        .append(sauce)
-                        .append("\n");
-            }
-        }
-
-        receipt.append("\nPrice: $")
+        receipt.append("Price ==> $")
                 .append(String.format("%.2f", calculatePrice()))
                 .append("\n");
 
@@ -86,6 +83,17 @@ public class Pizza implements Pricable{
         for(Topping topping : toppings){
             total += topping.calculatePrice(size);
         }
+        return total;
+    }
+
+
+    public double calculateBasePrice() {
+        double total = switch(size){
+            case PERSONAL -> 8.50;
+            case MEDIUM -> 12.00;
+            case LARGE -> 16.50;
+        };
+
         return total;
     }
 }
