@@ -1,4 +1,7 @@
 import com.pluralsight.Console;
+import com.pluralsight.enums.*;
+import com.pluralsight.models.Drink;
+import com.pluralsight.models.GarlicKnots;
 
 public class UserInterface {
 
@@ -65,15 +68,60 @@ public class UserInterface {
     }
 
     public void processAddDrink() {
+        System.out.println("Choose Your Drink");
+        System.out.println("1) Coke");
+        System.out.println("2) Pepsi");
+        System.out.println("3) Sprite");
+        int choice=Console.promptForInt("Enter Your Choice: ");
+        String name="";
+        switch (choice) {
+            case 1:
+                name="Coke";
+                break;
+            case 2:
+                name="Pepsi";
+                break;
+            case 3:
+                name="Sprite";
+                break;
+        }
+
+        System.out.println("Choose Your Size");
+        System.out.println("1) Small");
+        System.out.println("2) Medium");
+        System.out.println("3) large");
+        choice=Console.promptForInt("Enter Your Choice: ");
+        DrinkSize size = null;
+        switch (choice) {
+            case 1:
+                size=DrinkSize.SMALL;
+                break;
+            case 2:
+                size=DrinkSize.MEDIUM;
+                break;
+            case 3:
+                size=DrinkSize.LARGE;
+                break;
+        }
+        orderService.addDrink(new Drink(name,size));
 
     }
 
     public void processAddGarlicKnots() {
+        orderService.addGarlicKnots(
+                new GarlicKnots(
+                        Console.promptForInt("How many Garlic Knots: ")
+                ));
 
     }
 
     public void processCheckout() {
-        orderService.checkout();
+        System.out.println(orderService.buildReceipt());
+
+        boolean confirm=Console.promptForBoolean("Confirm order?");
+        if(confirm){
+            orderService.checkout();
+        }
     }
 
     public void processCancelOrder() {

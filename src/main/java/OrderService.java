@@ -1,6 +1,5 @@
 import com.pluralsight.Console;
 import com.pluralsight.models.*;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -8,6 +7,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class OrderService {
+
     private Order currentOrder;
 
     public void newOrder() {

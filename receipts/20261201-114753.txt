@@ -1,0 +1,8 @@
+
+===== Pizza Licious RECEIPT =====
+Garlic Knots
+Quantity: 1
+Price ==> $1.50
+
+
+TOTAL: $1.50

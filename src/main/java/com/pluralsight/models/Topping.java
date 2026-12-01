@@ -1,9 +1,9 @@
 package com.pluralsight.models;
-
 import com.pluralsight.enums.PizzaSize;
 import com.pluralsight.enums.ToppingCategory;
 
 public class Topping {
+
     private String name;
     private ToppingCategory category;
     private int quantity;
@@ -13,6 +13,7 @@ public class Topping {
         this.category = category;
         this.quantity = quantity;
     }
+
     public String getName() {
         return name;
     }
@@ -29,25 +30,45 @@ public class Topping {
 
         double firstPortionPrice=0;
         double extraPortionPrice=0;
+        double total = 0;
         if (category == ToppingCategory.MEAT) {
             switch (size) {
                 case PERSONAL:
-                    firstPortionPrice = 1.00;
-                    extraPortionPrice = 0.50;
+                    firstPortionPrice = 1.0;
+                    extraPortionPrice = 0.5;
                     break;
 
                 case MEDIUM:
-                    firstPortionPrice = 2.00;
-                    extraPortionPrice = 1.00;
+                    firstPortionPrice = 2.0;
+                    extraPortionPrice = 1.0;
                     break;
 
                 case LARGE:
-                    firstPortionPrice = 3.00;
-                    extraPortionPrice = 1.50;
+                    firstPortionPrice = 3.0;
+                    extraPortionPrice = 1.5;
                     break;
             }
+        }else if(category == ToppingCategory.CHEESE){
+            switch (size) {
+                case PERSONAL:
+                    firstPortionPrice = .75;
+                    extraPortionPrice = .30;
+                    break;
+
+                case MEDIUM:
+                    firstPortionPrice = 1.5;
+                    extraPortionPrice = .60;
+                    break;
+
+                case LARGE:
+                    firstPortionPrice = 2.25;
+                    extraPortionPrice = .90;
+                    break;
+            }
+        }else{
+            return 0;
         }
-        double total = firstPortionPrice;
+
         if (quantity > 1) {
             total += (quantity - 1) * extraPortionPrice;
         }

@@ -1,26 +1,36 @@
 package com.pluralsight.models;
-
 import com.pluralsight.enums.DrinkSize;
 
 public class Drink implements Pricable {
-    private DrinkSize size;
-    private String flavor;
 
-    public Drink(String name, DrinkSize size, String flavor) {
+    private DrinkSize size;
+    private String name;
+
+    public Drink(String name, DrinkSize size) {
         this.size = size;
-        this.flavor = flavor;
+        this.name = name;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public DrinkSize getSize() {
+        return size;
+    }
+
     public String getReceiptDescription() {
         return String.format("""
             Drink
+            Name: %s
             Size: %s
-            Flavor: %s
             Price ==> $%.2f
             """,
+                name,
                 size,
-                flavor,
                 calculatePrice());
     }
+
     @Override
     public double calculatePrice() {
         return switch(size){

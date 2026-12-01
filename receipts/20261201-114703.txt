@@ -1,0 +1,13 @@
+
+===== Pizza Licious RECEIPT =====
+Garlic Knots
+Quantity: 4
+Price ==> $6.00
+
+Drink
+Name: Pepsi
+Size: MEDIUM
+Price ==> $2.50
+
+
+TOTAL: $8.50

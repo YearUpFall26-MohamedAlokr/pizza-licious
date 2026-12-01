@@ -1,20 +1,19 @@
 package com.pluralsight.models;
-
 import com.pluralsight.enums.CrustType;
 import com.pluralsight.enums.PizzaSize;
 import com.pluralsight.enums.SauceType;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Pizza implements Pricable{
+
     private PizzaSize size;
     private CrustType crustType;
     private boolean stuffedCrust;
     private List<Topping> toppings;
     private List<SauceType> sauces;
 
-    public Pizza(PizzaSize size, CrustType crustType, int quantity) {
+    public Pizza(PizzaSize size, CrustType crustType) {
         this.size = size;
         this.crustType = crustType;
         this.stuffedCrust = false;
@@ -79,6 +78,14 @@ public class Pizza implements Pricable{
 
     @Override
     public double calculatePrice() {
-        return 0;
+        double total = switch(size){
+            case PERSONAL -> 8.50;
+            case MEDIUM -> 12.00;
+            case LARGE -> 16.50;
+        };
+        for(Topping topping : toppings){
+            total += topping.calculatePrice(size);
+        }
+        return total;
     }
 }
