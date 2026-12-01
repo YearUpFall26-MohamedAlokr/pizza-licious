@@ -9,16 +9,25 @@ public class Order {
     public Order() {
         items=new ArrayList<>();
     }
+
     public void addItem(Pricable item){
         items.add(item);
     }
-    public double getTotal() {
-        double total = 0;
 
+    public double calculateTotal() {
+        double total = 0;
         for (Pricable item : items) {
             total += item.calculatePrice();
         }
-
         return total;
     }
+
+    public boolean isEmpty(){
+        return items.isEmpty();
+    }
+
+    public List<Pricable> getItems() {
+        return items;
+    }
+
 }

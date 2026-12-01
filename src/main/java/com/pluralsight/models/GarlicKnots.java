@@ -5,7 +5,15 @@ public class GarlicKnots implements Pricable{
     public GarlicKnots(int quantity) {
         this.quantity = quantity;
     }
-
+    public String getReceiptDescription() {
+        return String.format("""
+            Garlic Knots
+            Quantity: %d
+            Price ==> $%.2f
+            """,
+                quantity,
+                calculatePrice());
+    }
     @Override
     public double calculatePrice() {
         return 0;

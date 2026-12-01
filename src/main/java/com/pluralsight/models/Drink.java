@@ -6,13 +6,27 @@ public class Drink implements Pricable {
     private DrinkSize size;
     private String flavor;
 
-    public void Drink(String name, DrinkSize size, String flavor) {
+    public Drink(String name, DrinkSize size, String flavor) {
         this.size = size;
         this.flavor = flavor;
     }
-
+    public String getReceiptDescription() {
+        return String.format("""
+            Drink
+            Size: %s
+            Flavor: %s
+            Price ==> $%.2f
+            """,
+                size,
+                flavor,
+                calculatePrice());
+    }
     @Override
     public double calculatePrice() {
-        return 0;
+        return switch(size){
+            case SMALL -> 2.00;
+            case MEDIUM -> 2.50;
+            case LARGE -> 3.00;
+        };
     }
 }

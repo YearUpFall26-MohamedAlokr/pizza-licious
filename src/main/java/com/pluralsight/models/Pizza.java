@@ -29,9 +29,54 @@ public class Pizza implements Pricable{
     public void addSauce(SauceType sauce){
         sauces.add(sauce);
     }
+
     public void setStuffedCrust(boolean stuffedCrust){
         this.stuffedCrust = stuffedCrust;
     }
+
+    public String getReceiptDescription() {
+        StringBuilder receipt = new StringBuilder();
+
+        receipt.append("Pizza\n");
+        receipt.append("-----------------\n");
+        receipt.append("Size: ").append(size).append("\n");
+        receipt.append("Crust: ").append(crustType).append("\n");
+        receipt.append("Stuffed Crust: ")
+                .append(stuffedCrust ? "Yes" : "No")
+                .append("\n\n");
+
+        receipt.append("Toppings:\n");
+        if (toppings.isEmpty()) {
+            receipt.append("None\n");
+        } else {
+            for (Topping topping : toppings) {
+
+                receipt.append(String.format(
+                        "%-20s $%.2f%n",
+                        topping.getName() + " x" + topping.getQuantity(),
+                        topping.calculatePrice(size)
+                ));
+            }
+        }
+
+        receipt.append("\nSauces:\n");
+        if (sauces.isEmpty()) {
+            receipt.append("None\n");
+        } else {
+            for (SauceType sauce : sauces) {
+                receipt.append("- ")
+                        .append(sauce)
+                        .append("\n");
+            }
+        }
+
+        receipt.append("\nPrice: $")
+                .append(String.format("%.2f", calculatePrice()))
+                .append("\n");
+
+        return receipt.toString();
+    }
+
     @Override
     public double calculatePrice() {
         return 0;
