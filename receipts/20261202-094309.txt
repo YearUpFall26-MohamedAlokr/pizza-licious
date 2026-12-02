@@ -1,0 +1,27 @@
+
+===== Pizza Licious RECEIPT =====
+Pizza
+-----------------
+Size: PERSONAL       $8.50
+- Crust: REGULAR
+- Stuffed Crust: Yes
+- Sauce: Marinara
+Toppings:
+- Chicken x2         $1.50
+- Mushrooms x1       $0.00
+- Goat Cheese x6     $2.25
+Price ==> $12.25
+
+Drink
+-----------------
+Name: Coke
+Size: SMALL
+Price ==> $2.00
+
+Garlic Knots
+-----------------
+Quantity: 5
+Price ==> $7.50
+
+
+Total ==> $21.75

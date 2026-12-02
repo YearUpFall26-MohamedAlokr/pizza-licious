@@ -26,14 +26,6 @@ public class OrderService {
         currentOrder.addItem(garlicKnots);
     }
 
-    public Order getCurrentOrder() {
-        return currentOrder;
-    }
-
-    public double getOrderTotal() {
-        return currentOrder.calculateTotal();
-    }
-
     public void checkout(){
         if (currentOrder == null || currentOrder.isEmpty()) {
             System.out.println("Order is empty.");

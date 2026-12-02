@@ -1,0 +1,17 @@
+
+===== Pizza Licious RECEIPT =====
+Pizza
+-----------------
+Size: Personal       $8.50
+- Crust: Thin
+- Stuffed Crust: Yes
+- Sauce: Marinara
+- Side: RED_PEPPER
+Toppings:
+- Sausage x3         $2.00
+- Bell Peppers x1    $0.00
+- Pepperoni x3       $2.00
+Price ==> $12.50
+
+
+Total ==> $12.50

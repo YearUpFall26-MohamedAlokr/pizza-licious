@@ -63,51 +63,93 @@ public class UserInterface {
     }
 
     public void processAddPizza() {
-        System.out.println("""
-            \nSelect Pizza Size:
-            1) Personal (8")
-            2) Medium (12")
-            3) Large (16")
-            """);
 
-        int sizeChoice = Console.promptForInt("Choice: ");
+        PizzaSize size = addSize();
 
-        PizzaSize size = switch (sizeChoice) {
-            case 1 -> PizzaSize.PERSONAL;
-            case 2 -> PizzaSize.MEDIUM;
-            case 3 -> PizzaSize.LARGE;
-            default -> throw new IllegalArgumentException("Invalid size");
-        };
+        CrustType crustType = addCrust();
 
-        System.out.println("""
-            Select Crust:
-            1) Thin
-            2) Regular
-            3) Thick
-            4) Cauliflower
-            """);
-        int crustChoice = Console.promptForInt("Choice: ");
-        CrustType crustType = switch (crustChoice) {
-            case 1 -> CrustType.THIN;
-            case 2 -> CrustType.REGULAR;
-            case 3 -> CrustType.THICK;
-            case 4 -> CrustType.CAULIFLOWER;
-            default -> throw new IllegalArgumentException("Invalid crust");
-        };
         SauceType sauceType=addSaucesToPizza();
-        Pizza pizza = new Pizza(size, crustType,sauceType);
+
+        SideType sideType=addSide();
+
+        Pizza pizza = new Pizza(size, crustType,sauceType,sideType);
 
         addTopping(pizza);
 
-
-
-        pizza.setStuffedCrust(
-                Console.promptForBoolean("Stuffed crust?")
-        );
+        pizza.setStuffedCrust(Console.promptForBoolean("Stuffed crust?"));
 
         orderService.addPizza(pizza);
 
         Console.printGreen("Pizza added successfully.");
+    }
+
+    private PizzaSize addSize() {
+        PizzaSize[] sizes = PizzaSize.values();
+        System.out.println("\nSelect Size: ");
+        for (int i = 0; i < sizes.length; i++) {
+            System.out.printf("%d) %s%n",
+                    i + 1,
+                    sizes[i].getName());
+        }
+        while (true) {
+            int choice = Console.promptForInt("Size: ");
+            if(choice >= 1 && choice <= sizes.length)
+                return sizes[choice - 1];
+            Console.printRed("Invalid choice.");
+        }
+    }
+
+    private CrustType addCrust() {
+        CrustType[] crusts = CrustType.values();
+        System.out.println("\nSelect Crust: ");
+        for (int i = 0; i < crusts.length; i++) {
+            System.out.printf("%d) %s%n",
+                    i + 1,
+                    crusts[i].getName());
+        }
+        while (true) {
+            int choice = Console.promptForInt("Crust: ");
+            if(choice >= 1 && choice <= crusts.length)
+                return crusts[choice - 1];
+            Console.printRed("Invalid choice.");
+        }
+    }
+
+    private SauceType addSaucesToPizza() {
+        SauceType[] sauces = SauceType.values();
+        while (true) {
+            System.out.println("\nAvailable Sauces:");
+            for (int i = 0; i < sauces.length; i++) {
+                System.out.printf("%d) %s%n", i + 1, sauces[i].getDisplayName());
+            }
+
+            int choice = Console.promptForInt("Select sauce: ");
+            if (choice < 1 || choice > sauces.length) {
+                Console.printRed("Invalid choice. Please try again.");
+                continue;
+            }
+            SauceType selected = sauces[choice - 1];;
+            Console.printGreen( selected.getDisplayName()+ " added.");
+            return selected;
+        }
+    }
+
+    private SideType addSide() {
+        SideType[] sides = SideType.values();
+        System.out.println("\nSelect Side: ");
+        for (int i = 0; i < sides.length; i++) {
+            System.out.printf("%d) %s%n",
+                    i + 1,
+                    sides[i].getName());
+        }
+        while (true) {
+            int choice = Console.promptForInt("Side: ");
+            if(choice >= 1 && choice <= sides.length){
+                Console.printGreen(sides[choice - 1].getName() + " added.");
+                return sides[choice - 1];}
+
+            Console.printRed("Invalid choice.");
+        }
     }
 
     private void addTopping(Pizza pizza) {
@@ -143,26 +185,6 @@ public class UserInterface {
 
             pizza.addTopping(new Topping(selected.getName(), selected.getCategory(), quantity));
             Console.printGreen("x"+quantity+" "+selected.getName() + " added.");
-        }
-    }
-
-    private SauceType addSaucesToPizza() {
-        SauceType[] sauces = SauceType.values();
-        while (true) {
-            System.out.println("\nAvailable Sauces:");
-            for (int i = 0; i < sauces.length; i++) {
-                System.out.printf("%d) %s%n", i + 1, sauces[i].getDisplayName());
-            }
-            System.out.println("0) Done");
-
-            int choice = Console.promptForInt("Select sauce: ");
-            if (choice < 1 || choice > sauces.length) {
-                Console.printRed("Invalid choice. Please try again.");
-                continue;
-            }
-            SauceType selected = sauces[choice - 1];;
-            Console.printGreen( selected.getDisplayName()+ " added.");
-            return selected;
         }
     }
 
