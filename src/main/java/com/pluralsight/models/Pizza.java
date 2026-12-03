@@ -1,9 +1,5 @@
 package com.pluralsight.models;
-import com.pluralsight.enums.CrustType;
-import com.pluralsight.enums.PizzaSize;
-import com.pluralsight.enums.SauceType;
-import com.pluralsight.enums.SideType;
-
+import com.pluralsight.enums.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,6 +35,29 @@ public class Pizza implements Pricable{
         this.stuffedCrust = stuffedCrust;
     }
 
+    public static Pizza buildSignaturePizza(SignaturePizza signature) {
+
+        Pizza pizza = new Pizza(
+                signature.getSize(),
+                signature.getCrust(),
+                signature.getSauce(),
+                null
+        );
+
+        for (ToppingType topping : signature.getToppings()) {
+
+            pizza.addTopping(
+                    new Topping(
+                            topping.getName(),
+                            topping.getCategory(),
+                            1
+                    )
+            );
+        }
+
+        return pizza;
+    }
+
     public String getReceiptDescription() {
         StringBuilder receipt = new StringBuilder();
 
@@ -46,22 +65,25 @@ public class Pizza implements Pricable{
         receipt.append("-----------------\n");
         receipt.append("Size: ").append(size.getName()).append("       $")
                 .append(String.format("%.2f",size.getPrice())).append("\n");
+
         receipt.append("- Crust: ").append(crustType.getName()).append("\n");
+
         receipt.append("- Stuffed Crust: ")
                 .append(stuffedCrust ? "Yes" : "No");
-        receipt.append("\n- Sauce: ");
-        if (sauce==null) {
-            receipt.append("None\n");
-        } else {
-                receipt.append(sauce.getDisplayName()).append("\n");
-        }
-        receipt.append("- Side: ").append(side.getName()).append("\n");
+
+        receipt.append("\n- Sauce: ")
+                .append(sauce==null ? "None" : sauce.getDisplayName())
+                .append("\n");
+
+        receipt.append("- Side: ")
+                .append(side == null ? "None" : side.getName())
+                .append("\n");
+
         receipt.append("Toppings:\n");
         if (toppings.isEmpty()) {
             receipt.append("None\n");
         } else {
             for (Topping topping : toppings) {
-
                 receipt.append(String.format(
                         "%-20s $%.2f%n",
                         "- "+topping.getName() + " x" + topping.getQuantity(),

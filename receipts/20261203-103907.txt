@@ -1,0 +1,16 @@
+
+===== Pizza Licious RECEIPT =====
+Drink
+-----------------
+Name: Coke
+Size: SMALL
+Price ==> $2.00
+
+Drink
+-----------------
+Name: Pepsi
+Size: LARGE
+Price ==> $3.00
+
+
+Total ==> $5.00

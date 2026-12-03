@@ -1,0 +1,32 @@
+
+===== Pizza Licious RECEIPT =====
+Pizza
+-----------------
+Size: Medium       $12.00
+- Crust: Regular
+- Stuffed Crust: No
+- Sauce: Marinara
+- Side: None
+Toppings:
+- Mozzarella x1      $1.50
+- Tomatoes x1        $0.00
+- Basil x1           $0.00
+Price ==> $13.50
+
+Pizza
+-----------------
+Size: Personal       $8.50
+- Crust: Regular
+- Stuffed Crust: No
+- Sauce: Marinara
+- Side: None
+Toppings:
+- Mozzarella x1      $0.75
+- Bell Peppers x1    $0.00
+- Spinach x1         $0.00
+- Olives x1          $0.00
+- Onions x1          $0.00
+Price ==> $9.25
+
+
+Total ==> $22.75

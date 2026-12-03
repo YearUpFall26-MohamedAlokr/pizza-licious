@@ -35,9 +35,10 @@ public class UserInterface {
         while (ordering) {
             System.out.println("=== Order Menu ===");
             System.out.println("1) Add Pizza");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Garlic Knots");
-            System.out.println("4) Checkout");
+            System.out.println("2) Add Signature Pizza");
+            System.out.println("3) Add Drink");
+            System.out.println("4) Add Garlic Knots");
+            System.out.println("5) Checkout");
             System.out.println("0) Cancel Order");
             int choice=Console.promptForInt("Select Option: ");
             switch (choice) {
@@ -45,12 +46,15 @@ public class UserInterface {
                     processAddPizza();
                     break;
                 case 2:
-                    processAddDrink();
+                    processAddSignaurePizza();
                     break;
                 case 3:
-                    processAddGarlicKnots();
+                    processAddDrink();
                     break;
                 case 4:
+                    processAddGarlicKnots();
+                    break;
+                case 5:
                     processCheckout();
                     ordering = false;
                     break;
@@ -177,7 +181,7 @@ public class UserInterface {
 
             ToppingType selected = toppings[choice - 1];
 
-            int quantity = Console.promptForPostiveInt("Quantity:  ");
+            int quantity = Console.promptForPositiveInt("Quantity:  ");
             if (quantity < 1) {
                 Console.printRed("Quantity must be at least 1.");
                 continue;
@@ -188,13 +192,41 @@ public class UserInterface {
         }
     }
 
+    private void processAddSignaurePizza(){
+        SignaturePizza[] pizzas = SignaturePizza.values();
+
+        System.out.println("\nAvailable Signature Pizzas:");
+
+        for (int i = 0; i < pizzas.length; i++) {
+            System.out.printf("%d) %s%n",
+                    i + 1,
+                    pizzas[i].getName());
+        }
+
+        int choice = Console.promptForInt("Select Pizza: ");
+
+        if (choice < 1 || choice > pizzas.length) {
+            Console.printRed("Invalid Choice");
+            return;
+        }
+
+        SignaturePizza selected = pizzas[choice - 1];
+
+        Pizza pizza = Pizza.buildSignaturePizza(selected);
+        System.out.println("\n");
+        orderService.addPizza(pizza);
+        Console.printGreen("Pizza added successfully.");
+        System.out.println(pizza.getReceiptDescription());
+
+    }
+
     public void processAddDrink() {
         System.out.println("Choose Your Drink");
         System.out.println("""
             1) Coke
             2) Pepsi
             3) Sprite""");
-        int choice=Console.promptForPostiveInt("Enter Your Choice: ");
+        int choice=Console.promptForPositiveInt("Enter Your Choice: ");
         String name="";
         switch (choice) {
             case 1:
@@ -239,7 +271,7 @@ public class UserInterface {
     public void processAddGarlicKnots() {
         orderService.addGarlicKnots(
                 new GarlicKnots(
-                        Console.promptForPostiveInt("How many Garlic Knots: ")
+                        Console.promptForPositiveInt("How many Garlic Knots: ")
                 ));
         Console.printGreen("Garlic Knots Added Successfully");
     }

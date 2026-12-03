@@ -1,0 +1,10 @@
+
+===== Pizza Licious RECEIPT =====
+Drink
+-----------------
+Name: Coke
+Size: SMALL
+Price ==> $2.00
+
+
+Total ==> $2.00

@@ -47,4 +47,8 @@ public class Order {
         }
         return false;
     }
+
+    public boolean isValid() {
+        return hasPizza()||hasDrinkOrGarlicKnots();
+    }
 }

@@ -75,14 +75,14 @@ public class Console {
         }
     }
 
-    public static int promptForPostiveInt(String prompt) {
+    public static int promptForPositiveInt(String prompt) {
 
         while (true) {
             try {
                 System.out.print(prompt);
                 int x=Integer.parseInt(scanner.nextLine());
                 if (x>0)
-                    return Integer.parseInt(scanner.nextLine());
+                    return x;
                 else
                     System.out.println("Please enter a valid number.");
             } catch (NumberFormatException e) {

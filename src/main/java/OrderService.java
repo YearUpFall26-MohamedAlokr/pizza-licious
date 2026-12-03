@@ -28,11 +28,10 @@ public class OrderService {
 
     public void checkout(){
         if (currentOrder == null || currentOrder.isEmpty()) {
-            System.out.println("Order is empty.");
+            Console.printRed("Order is empty.");
             return;
         }
-        if (!currentOrder.hasPizza() && !currentOrder.hasDrinkOrGarlicKnots()) {
-
+        if (!currentOrder.isValid()) {
             Console.printRed(
                     "Orders without pizza must include a drink or garlic knots."
             );
