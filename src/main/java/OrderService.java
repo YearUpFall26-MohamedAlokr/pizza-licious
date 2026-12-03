@@ -31,6 +31,13 @@ public class OrderService {
             System.out.println("Order is empty.");
             return;
         }
+        if (!currentOrder.hasPizza() && !currentOrder.hasDrinkOrGarlicKnots()) {
+
+            Console.printRed(
+                    "Orders without pizza must include a drink or garlic knots."
+            );
+            return;
+        }
         System.out.println(buildReceipt());
         saveReceipt();
     }
@@ -69,4 +76,5 @@ public class OrderService {
             System.out.println("Error saving receipt.");
         }
     }
+
 }

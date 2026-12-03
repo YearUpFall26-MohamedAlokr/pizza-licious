@@ -75,6 +75,22 @@ public class Console {
         }
     }
 
+    public static int promptForPostiveInt(String prompt) {
+
+        while (true) {
+            try {
+                System.out.print(prompt);
+                int x=Integer.parseInt(scanner.nextLine());
+                if (x>0)
+                    return Integer.parseInt(scanner.nextLine());
+                else
+                    System.out.println("Please enter a valid number.");
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid integer.");
+            }
+        }
+    }
+
     public static char promptForChar(String prompt) {
 
         while (true) {

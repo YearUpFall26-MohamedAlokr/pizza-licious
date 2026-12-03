@@ -16,7 +16,6 @@ public class Pizza implements Pricable{
     private boolean stuffedCrust;
     private List<Topping> toppings;
 
-
     public Pizza(PizzaSize size, CrustType crustType, SauceType sauce, SideType side) {
         this.size = size;
         this.crustType = crustType;
@@ -56,7 +55,7 @@ public class Pizza implements Pricable{
         } else {
                 receipt.append(sauce.getDisplayName()).append("\n");
         }
-        receipt.append("- Side: ").append(side).append("\n");
+        receipt.append("- Side: ").append(side.getName()).append("\n");
         receipt.append("Toppings:\n");
         if (toppings.isEmpty()) {
             receipt.append("None\n");

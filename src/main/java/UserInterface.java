@@ -177,7 +177,7 @@ public class UserInterface {
 
             ToppingType selected = toppings[choice - 1];
 
-            int quantity = Console.promptForInt("Quantity:  ");
+            int quantity = Console.promptForPostiveInt("Quantity:  ");
             if (quantity < 1) {
                 Console.printRed("Quantity must be at least 1.");
                 continue;
@@ -194,7 +194,7 @@ public class UserInterface {
             1) Coke
             2) Pepsi
             3) Sprite""");
-        int choice=Console.promptForInt("Enter Your Choice: ");
+        int choice=Console.promptForPostiveInt("Enter Your Choice: ");
         String name="";
         switch (choice) {
             case 1:
@@ -206,6 +206,9 @@ public class UserInterface {
             case 3:
                 name="Sprite";
                 break;
+            default:
+                Console.printRed("Invalid Selection");
+                return;
         }
 
         System.out.println("Choose Your Size");
@@ -236,7 +239,7 @@ public class UserInterface {
     public void processAddGarlicKnots() {
         orderService.addGarlicKnots(
                 new GarlicKnots(
-                        Console.promptForInt("How many Garlic Knots: ")
+                        Console.promptForPostiveInt("How many Garlic Knots: ")
                 ));
         Console.printGreen("Garlic Knots Added Successfully");
     }

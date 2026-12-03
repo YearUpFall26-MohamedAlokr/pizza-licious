@@ -40,6 +40,4 @@ public enum ToppingType {
         return category;
     }
 
-
-
 }

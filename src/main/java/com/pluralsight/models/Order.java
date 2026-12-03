@@ -30,4 +30,21 @@ public class Order {
         return items;
     }
 
+    public boolean hasPizza() {
+        for (Pricable item : items) {
+            if (item instanceof Pizza) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasDrinkOrGarlicKnots() {
+        for (Pricable item : items) {
+            if (item instanceof Drink || item instanceof GarlicKnots) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
