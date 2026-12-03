@@ -51,4 +51,5 @@ public class Order {
     public boolean isValid() {
         return hasPizza()||hasDrinkOrGarlicKnots();
     }
+
 }

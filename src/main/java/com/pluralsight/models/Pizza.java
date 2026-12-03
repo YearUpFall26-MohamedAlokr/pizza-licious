@@ -21,6 +21,10 @@ public class Pizza implements Pricable{
         this.toppings = new ArrayList<>();
     }
 
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
     public void addTopping(Topping topping){
         for (Topping existing : toppings) {
             if (existing.getName().equalsIgnoreCase(topping.getName())) {
@@ -29,6 +33,10 @@ public class Pizza implements Pricable{
             }
         }
         toppings.add(topping);
+    }
+
+    public void removeTopping(String toppingName) {
+        toppings.removeIf(topping -> topping.getName().equalsIgnoreCase(toppingName));
     }
 
     public void setStuffedCrust(boolean stuffedCrust){

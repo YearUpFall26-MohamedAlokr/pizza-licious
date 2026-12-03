@@ -2,6 +2,8 @@ import com.pluralsight.Console;
 import com.pluralsight.enums.*;
 import com.pluralsight.models.*;
 
+import java.util.List;
+
 public class UserInterface {
 
     private OrderService orderService=new OrderService();
@@ -214,10 +216,68 @@ public class UserInterface {
 
         Pizza pizza = Pizza.buildSignaturePizza(selected);
         System.out.println("\n");
+        System.out.println(pizza.getReceiptDescription());
+        customizeSignaturePizza(pizza);
         orderService.addPizza(pizza);
         Console.printGreen("Pizza added successfully.");
-        System.out.println(pizza.getReceiptDescription());
+    }
 
+    private void customizeSignaturePizza(Pizza pizza) {
+
+        boolean customizing = true;
+
+        while(customizing) {
+
+            System.out.println("""
+            \n
+            1) Add Topping
+            2) Remove Topping
+            0) Done
+            """);
+
+            int choice = Console.promptForInt("Choice: ");
+
+            switch(choice) {
+
+                case 1:
+                    addTopping(pizza);
+                    break;
+
+                case 2:
+                    processRemoveTopping(pizza);
+                    break;
+
+                case 0:
+                    customizing = false;
+                    break;
+            }
+        }
+    }
+
+    private void processRemoveTopping(Pizza pizza){
+        List<Topping> toppings = pizza.getToppings();
+
+        while (true) {
+            System.out.println("\nAvailable Toppings To Remove:");
+            for (int i = 0; i < toppings.size(); i++) {
+                System.out.printf("%d) %s (%s)%n",
+                        i + 1,
+                        toppings.get(i).getName(),
+                        toppings.get(i).getCategory());
+            }
+            System.out.println("0) Done");
+
+            int choice = Console.promptForInt("Select topping To Remove: ");
+
+            if (choice == 0) {
+                break;
+            }
+            if (choice < 1 || choice > toppings.size()) {
+                Console.printRed("Invalid choice. Please try again.");
+                continue;
+            }
+            pizza.removeTopping(toppings.get(choice-1).getName());
+        }
     }
 
     public void processAddDrink() {
