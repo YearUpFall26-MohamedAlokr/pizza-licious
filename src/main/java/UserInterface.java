@@ -89,7 +89,7 @@ public class UserInterface {
         Console.printGreen("Pizza added successfully.");
     }
 
-    private PizzaSize addSize() {
+    public PizzaSize addSize() {
         PizzaSize[] sizes = PizzaSize.values();
         System.out.println("\nSelect Size: ");
         for (int i = 0; i < sizes.length; i++) {
@@ -105,7 +105,7 @@ public class UserInterface {
         }
     }
 
-    private CrustType addCrust() {
+    public CrustType addCrust() {
         CrustType[] crusts = CrustType.values();
         System.out.println("\nSelect Crust: ");
         for (int i = 0; i < crusts.length; i++) {
@@ -121,7 +121,7 @@ public class UserInterface {
         }
     }
 
-    private SauceType addSaucesToPizza() {
+    public SauceType addSaucesToPizza() {
         SauceType[] sauces = SauceType.values();
         while (true) {
             System.out.println("\nAvailable Sauces:");
@@ -140,7 +140,7 @@ public class UserInterface {
         }
     }
 
-    private SideType addSide() {
+    public SideType addSide() {
         SideType[] sides = SideType.values();
         System.out.println("\nSelect Side: ");
         for (int i = 0; i < sides.length; i++) {
@@ -158,7 +158,7 @@ public class UserInterface {
         }
     }
 
-    private void addTopping(Pizza pizza) {
+    public void addTopping(Pizza pizza) {
         ToppingType[] toppings = ToppingType.values();
 
         while (true) {
@@ -194,7 +194,7 @@ public class UserInterface {
         }
     }
 
-    private void processAddSignaurePizza(){
+    public void processAddSignaurePizza(){
         SignaturePizza[] pizzas = SignaturePizza.values();
 
         System.out.println("\nAvailable Signature Pizzas:");
@@ -222,7 +222,7 @@ public class UserInterface {
         Console.printGreen("Pizza added successfully.");
     }
 
-    private void customizeSignaturePizza(Pizza pizza) {
+    public void customizeSignaturePizza(Pizza pizza) {
 
         boolean customizing = true;
 
@@ -254,7 +254,7 @@ public class UserInterface {
         }
     }
 
-    private void processRemoveTopping(Pizza pizza){
+    public void processRemoveTopping(Pizza pizza){
         List<Topping> toppings = pizza.getToppings();
 
         while (true) {
